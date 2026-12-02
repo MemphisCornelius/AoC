@@ -19,6 +19,7 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.Optional;
 
+@SuppressWarnings("CallToPrintStackTrace")
 public class App {
 
     /**
@@ -50,6 +51,7 @@ public class App {
         String input = readInput(year, day);
         Day dayInstance = getDayInstance(day);
 
+        System.out.println("Day " + day + ":");
         if (!partSpecified) {
             System.out.println("Part 1: " + dayInstance.part1(input));
             System.out.println("Part 2: " + dayInstance.part2(input));
@@ -63,9 +65,9 @@ public class App {
     /**
      * This is just a helper method that can be used if you add a {@code main}
      * method to your Day.
-     *
+     * <p>
      * For example, you could add this to Day01.java:
-     *
+     * <p>
      * <code><pre>
      * public static void main(String[] args) {
      *   App.runPart1ForDay(1);
@@ -83,9 +85,9 @@ public class App {
     /**
      * This is just a helper method that can be used if you add a {@code main}
      * method to your Day.
-     *
+     * <p>
      * For example, you could add this to Day01.java:
-     *
+     * <p>
      * <code><pre>
      * public static void main(String[] args) {
      *   App.runPart2ForDay(1);
@@ -96,6 +98,7 @@ public class App {
      *            it from!
      *
      */
+    @SuppressWarnings("unused")
     public static void runPart2ForDay(int day) {
         main(String.valueOf(day), "1");
     }
@@ -103,7 +106,7 @@ public class App {
     /**
      * If today is in the month of December, return which day of December it is. In
      * other words, if today is December 3rd, this will return 3.
-     *
+     * <p>
      * If today is <i>not</i> in the month of December, this will return 1.
      *
      * @return The day of the month if today is in December, or 1 otherwise.
@@ -121,10 +124,10 @@ public class App {
     /**
      * This will return the current year during December, or the prior year any
      * other time.
-     *
+     * <p>
      * That way, if you are still working on the 2024 puzzles in January 2025,
      * this will still return 2024.
-     *
+     * <p>
      * If you are working on puzzles older than a year, hard code the year
      * instead of calling this method.
      *
@@ -229,10 +232,8 @@ public class App {
                 .header("cookie", cookie.trim())
                 .build();
 
-        HttpClient client = HttpClient.newHttpClient();
-
         HttpResponse<String> response;
-        try {
+        try (HttpClient client = HttpClient.newHttpClient()){
             response = client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (InterruptedException | IOException e) {
             throw new RuntimeException(e);
@@ -255,10 +256,10 @@ public class App {
 
     /**
      * Reads the input for the given year and day.
-     *
+     * <p>
      * If a file exists where specified by {@link #inputFileName(int)}, then that
      * will be used.
-     *
+     * <p>
      * If no such file exists, but there is a 'session.txt' file on the
      * classpath (in src/main/resources) then the input will be downloaded using
      * the contents of session.txt as the cookie header.
@@ -296,7 +297,7 @@ public class App {
      */
     private static int intOrDie(String numeric) {
         try {
-            return Integer.valueOf(numeric);
+            return Integer.parseInt(numeric);
         } catch (NumberFormatException e) {
             System.out.println("The argument '" + numeric + "' could not be interpreted as an integer number.");
             System.exit(1);
@@ -307,10 +308,10 @@ public class App {
     /**
      * Uses "Reflection" (Java metaprogramming) to get an instance of the class for
      * the given day.
-     *
+     * <p>
      * Specifically, if you pass "1" it will return an instance of
      * {@code aoc.day01.Day01}.
-     *
+     * <p>
      * If there is no Day class for the given day, the JVM will exit.
      *
      * @param day The day number
