@@ -129,4 +129,108 @@ public class Day03Test {
                 """;
         assertEquals("30", new Day03().part1(input));
     }
+
+    @Test
+    public void testPart2_1() {
+        var input = """
+                #...#
+                .....
+                .....
+                .....
+                #...#
+                """;
+        assertEquals("1", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_2() {
+        var input = """
+                .#...
+                ....#
+                .....
+                #....
+                ...#.
+                """;
+        assertEquals("1", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_3() {
+        var input = """
+                ..#..
+                .....
+                #...#
+                .....
+                ..#..
+                """;
+        assertEquals("1", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_4() {
+        var input = """
+                ....#..
+                .......
+                #......
+                .......
+                ......#
+                .......
+                ..#....
+                """;
+        assertEquals("1", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_5() {
+        var input = """
+                #..#..#
+                .......
+                .......
+                #..#..#
+                .......
+                .......
+                #..#..#
+                """;
+        assertEquals("6", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_6() {
+        var input = """
+                ..#....
+                ....#..
+                .#....#
+                ...#...
+                #....#.
+                ..#....
+                ....#..
+                """;
+        assertEquals("6", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_7() {
+        var input = """
+                #.###
+                .##.#
+                ##.##
+                .#.#.
+                .##.#
+                """;
+        assertEquals("5", new Day03().part1(input));
+    }
+
+    @Test
+    public void testPart2_8() {
+        var input = """
+                #######
+                #######
+                #######
+                #######
+                #######
+                #######
+                #######
+                """;
+        assertEquals("196", new Day03().part1(input));
+    }
 }
